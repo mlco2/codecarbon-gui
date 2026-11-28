@@ -4,6 +4,20 @@ All notable changes to CodeCarbon Desktop. Versions are tagged `vX.Y.Z` and
 published as GitHub pre-releases with installers for Windows, macOS (Apple
 Silicon and Intel) and Linux.
 
+## 0.1.9 — Agents view
+- New *Agents* view: tokens and an estimate of the impact of the remote
+  inference of coding agents (Claude Code, Codex, OpenCode, Pi), by agent,
+  by model and per day, as reported by
+  [`afoot`](https://github.com/mlco2/agentic-footprint). It says what keeps
+  usage from being recorded and offers buttons to fix it. When `afoot` is
+  missing, *Install afoot* downloads the pinned v0.1.1 release and checks
+  its SHA-256 before installing it (see docs/AFOOT.md).
+- *Settings → Updates* shows the installed `afoot` and can update it.
+- The "generic TDP" warning is no longer shown when the CPU power is
+  measured (Intel RAPL, Windows EMI, Intel Power Gadget, powermetrics),
+  since the TDP is not used then.
+- Tauri 2.12.7 and other dependency updates.
+
 ## 0.1.8 — macOS engine fix
 - macOS 26: the measurement engine no longer fails to start with
   "Failed to load Python shared library … different Team IDs" (exit code
