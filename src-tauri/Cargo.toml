@@ -36,7 +36,7 @@ tokio = { version = "1", features = ["time", "signal", "macros"] }
 # updater plugin, with the same TLS setup (rustls, ring).
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
-sha2 = "0.10"
+sha2 = "0.11"
 # History view: CodeCarbon's emissions.csv (parsed by header names) and
 # local-time aggregation per day / ISO week / month.
 csv = "1"
