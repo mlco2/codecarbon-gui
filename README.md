@@ -1,16 +1,23 @@
 # CodeCarbon Desktop
 
-A tiny tray / menu-bar application that measures the power draw and CO₂
-emissions of your computer with [CodeCarbon](https://github.com/mlco2/codecarbon),
-for people who do not want to open a terminal.
+A tray and menu-bar app that measures the power use and CO₂ emissions of your
+computer with [CodeCarbon](https://github.com/mlco2/codecarbon). No terminal needed.
 
-* **Install** with a double-click (Windows `.exe`, macOS `.dmg`, Linux `.AppImage` / `.deb` / `.rpm`).
-* **Start / Stop** measuring from the tray icon.
-* **See** live power (W), energy (Wh) and CO₂e (g), plus a summary of each session.
-* **Keep** a history in a CSV file written by CodeCarbon itself.
-* **In English or French** (en français) — it follows your system's language;
-  change it under Settings → Language.
-* Later: log in to the CodeCarbon API and upload your sessions (see the [roadmap](docs/ROADMAP.md)).
+> **Unsigned beta.** The installers are not signed by Apple or Microsoft, so
+> your system shows a one-time warning on first launch. The
+> [install guide](docs/INSTALL.md) shows how to get past it.
+
+* **Start and stop** measuring from the tray icon.
+* **See** live power (W), energy (Wh) and CO₂e (g), and a summary of each session.
+* **History** tab: totals for today, this week and all time, a 30-day chart,
+  everyday equivalents (car km, phone charges) and a list of past sessions.
+* **Agents** tab: tokens and estimated impact of coding agents (Claude Code,
+  Codex, OpenCode, Pi), read from [`afoot`](docs/AFOOT.md).
+* **Dashboard** (optional): sign in and upload your sessions to the
+  CodeCarbon dashboard. Nothing is uploaded unless you switch it on.
+* **English or French**: it follows your system language. Change it in
+  Settings → Language.
+* **Local data**: every session goes to a CSV file written by CodeCarbon.
 
 <p align="center">
   <img src="docs/screenshots/dashboard.png" width="300" alt="Dashboard while measuring">
@@ -19,18 +26,20 @@ for people who do not want to open a terminal.
 
 ## Install
 
-Download the installer for your system from the
-[Releases](https://github.com/mlco2/codecarbon-gui/releases) page (or the
-*Artifacts* of the latest [CI run](https://github.com/mlco2/codecarbon-gui/actions)
-for development builds) and follow **[docs/INSTALL.md](docs/INSTALL.md)**: it
-covers the one-time security warning each OS shows for unsigned apps.
+Get the files from the
+[latest release](https://github.com/mlco2/codecarbon-gui/releases/latest).
+Nothing else to install: Python and CodeCarbon are inside the app.
+Step-by-step help, including the first-launch warning, is in
+**[docs/INSTALL.md](docs/INSTALL.md)**.
 
-| System | File |
+| System | Asset name pattern |
 | --- | --- |
-| Windows 10/11 (x64) | `CodeCarbon_<version>_x64-setup.exe` (or `.msi`) |
-| macOS Apple Silicon | `CodeCarbon_<version>_aarch64.dmg` |
-| macOS Intel | `CodeCarbon_<version>_x64.dmg` |
-| Linux | `CodeCarbon_<version>_amd64.AppImage`, `.deb` or `.rpm` |
+| Windows 10/11 (x64) | `CodeCarbon_<version>_x64-setup.exe` or `CodeCarbon_<version>_x64_en-US.msi` |
+| macOS, Apple silicon | `CodeCarbon_<version>_aarch64.dmg` |
+| macOS, Intel | `CodeCarbon_<version>_x64.dmg` |
+| Linux | `CodeCarbon_<version>_amd64.AppImage`, `CodeCarbon_<version>_amd64.deb` or `CodeCarbon-<version>-1.x86_64.rpm` |
+
+Each release also lists `SHA256SUMS.txt` so you can check your download.
 
 ## How it works
 
@@ -49,9 +58,8 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). In short: `pip install -e "agent
 
 ## Status
 
-v0.1: measures and displays; installers for the three platforms are built by
-CI. Next: CodeCarbon API login and upload, history, auto-update — see
-[docs/ROADMAP.md](docs/ROADMAP.md).
+Public beta. See the [changelog](CHANGELOG.md) for what changed and the
+[roadmap](docs/ROADMAP.md) for what is next.
 
 ## Security
 
@@ -61,4 +69,4 @@ checksums and build-provenance attestations. Details in [SECURITY.md](SECURITY.m
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
