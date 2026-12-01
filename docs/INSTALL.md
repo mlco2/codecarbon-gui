@@ -1,72 +1,112 @@
 # Installing CodeCarbon Desktop
 
-No terminal needed. Download the file for your computer from the
-[Releases page](https://github.com/mlco2/codecarbon-gui/releases)
-(or, for development builds, from the *Artifacts* section of a run on the
-[Actions page](https://github.com/mlco2/codecarbon-gui/actions)) and follow
-the steps for your system.
+No terminal is needed, and nothing else to install: Python and CodeCarbon are
+inside the app. Download the file for your system from the
+[latest release](https://github.com/mlco2/codecarbon-gui/releases/latest)
+(or, for development builds, from the *Artifacts* of a run on the
+[Actions page](https://github.com/mlco2/codecarbon-gui/actions)).
 
-The app is not yet signed with a Microsoft or Apple developer certificate, so
-each system shows a one-time warning the first time you open it. This is
-expected; the steps below explain how to get past it. Code signing is on the
-[roadmap](ROADMAP.md).
+> **Unsigned beta.** The app has no Apple notarization and no Windows
+> Authenticode signature. Each system shows a one-time warning on first
+> launch. This is expected. The steps below show how to get past it.
+> Signing is on the [roadmap](ROADMAP.md).
+
+The optional checksum step in each section compares your download with
+`SHA256SUMS.txt` from the same release page. Save that file in the same folder
+as the download. The commands below use the 0.1.9 names; use the name of the
+file you downloaded.
 
 ## Windows
 
-1. Download `CodeCarbon_<version>_x64-setup.exe` (or the `.msi`).
-2. Double-click it. If Windows SmartScreen says *"Windows protected your PC"*,
-   click **More info**, then **Run anyway**.
-3. Follow the installer. CodeCarbon starts automatically and appears as a
-   small leaf icon in the notification area (bottom-right, next to the clock —
-   click the `^` arrow if it is hidden).
-4. Click the icon to open the panel, then **Start measuring**.
+1. Download `CodeCarbon_<version>_x64-setup.exe` (or `CodeCarbon_<version>_x64_en-US.msi`).
+2. Optional: check the file. In PowerShell, run
+   `Get-FileHash .\CodeCarbon_0.1.9_x64-setup.exe -Algorithm SHA256`
+   and compare the hash with the matching line in `SHA256SUMS.txt`.
+3. Double-click the file. If Windows SmartScreen says *"Windows protected your
+   PC"*, click **More info**, then **Run anyway**.
+4. Follow the installer. CodeCarbon starts and shows a small leaf icon in the
+   notification area (bottom right, next to the clock). Click the `^` arrow if
+   the icon is hidden.
+5. Click the icon to open the panel.
 
 To uninstall: *Settings → Apps → CodeCarbon → Uninstall*.
 
 ## macOS
 
-1. Download the `.dmg` that matches your Mac:
-   `…_aarch64.dmg` for Apple Silicon (M1 and newer), `…_x64.dmg` for Intel.
-   (Not sure? Apple menu → *About This Mac*: "Chip: Apple M…" means Apple
-   Silicon.)
-2. Open the `.dmg` and drag **CodeCarbon** into **Applications**.
-3. First launch: macOS will say the app *"cannot be opened because Apple
-   cannot check it for malicious software"* or *"is from an unidentified
-   developer"*.
+1. Download the `.dmg` for your Mac: `CodeCarbon_<version>_aarch64.dmg` for
+   Apple silicon (M1 and newer), `CodeCarbon_<version>_x64.dmg` for Intel.
+   Not sure? Apple menu → *About This Mac*. "Chip: Apple M…" means Apple silicon.
+2. Optional: check the file. In Terminal, run
+   `shasum -a 256 ~/Downloads/CodeCarbon_0.1.9_aarch64.dmg`
+   and compare the hash with the matching line in `SHA256SUMS.txt`.
+3. Open the `.dmg` and drag **CodeCarbon** into **Applications**.
+4. Open CodeCarbon from Applications. macOS says the app *"cannot be opened
+   because Apple cannot check it for malicious software"* or *"is from an
+   unidentified developer"*. Then:
    * macOS 15 (Sequoia) and newer: open **System Settings → Privacy &
-     Security**, scroll down to the message about CodeCarbon and click
+     Security**, scroll down to the message about CodeCarbon, click
      **Open Anyway**, then confirm.
-   * macOS 14 and older: in Finder, **right-click** (or Control-click) the app
-     and choose **Open**, then **Open** again.
-4. CodeCarbon has no Dock icon: look for the leaf in the **menu bar** (top
-   right). Click it to open the panel, then **Start measuring**. While
-   measuring, the current power draw is shown next to the icon.
+   * macOS 14 and older: in Finder, right-click (or Control-click) the app,
+     choose **Open**, then **Open** again.
+5. CodeCarbon has no Dock icon. Look for the leaf in the **menu bar** (top
+   right) and click it to open the panel. While you measure, the power draw
+   shows next to the icon.
 
 To uninstall: drag the app from *Applications* to the Trash.
 
 ## Linux
 
-Pick the format your distribution supports:
+Pick the format your distribution supports. All names are for x86-64.
 
-* **AppImage** (works everywhere): download `…_amd64.AppImage`, right-click
-  it → *Properties* → *Permissions* → tick *Allow executing file as program*
-  (or *Executable as Program*), then double-click it.
-* **Debian / Ubuntu / Mint**: download the `.deb` and open it with your
-  software centre (or double-click), then launch *CodeCarbon* from your
-  application menu.
-* **Fedora / openSUSE**: same with the `.rpm`.
+1. Download one file: `CodeCarbon_<version>_amd64.AppImage`,
+   `CodeCarbon_<version>_amd64.deb` or `CodeCarbon-<version>-1.x86_64.rpm`.
+2. Optional: check the file with
+   `sha256sum CodeCarbon_0.1.9_amd64.AppImage`
+   and compare the hash with the matching line in `SHA256SUMS.txt`.
+   Or check every file you downloaded at once:
+   `sha256sum -c SHA256SUMS.txt --ignore-missing`.
+3. Install it:
+   * **AppImage** (works on most distributions):
+     `chmod +x CodeCarbon_0.1.9_amd64.AppImage`, then
+     `./CodeCarbon_0.1.9_amd64.AppImage`. In a file manager you can instead
+     tick *Allow executing file as program* in the file's permissions.
+   * **Debian, Ubuntu, Mint**: `sudo apt install ./CodeCarbon_0.1.9_amd64.deb`
+   * **Fedora, openSUSE**: `sudo dnf install ./CodeCarbon-0.1.9-1.x86_64.rpm`
+     (openSUSE: `sudo zypper install ./CodeCarbon-0.1.9-1.x86_64.rpm`)
+4. Start *CodeCarbon* from your application menu (or run the AppImage).
+5. The app lives in the system tray. On **GNOME** the tray is hidden by
+   default. Install the *AppIndicator and KStatusNotifierItem Support*
+   extension (from your *Extensions* app or
+   [extensions.gnome.org](https://extensions.gnome.org/extension/615/appindicator-support/)).
+   KDE, XFCE, Cinnamon and MATE show tray icons without it.
 
-The app lives in the system tray. On **GNOME** the tray is hidden by default:
-install the *AppIndicator and KStatusNotifierItem Support* extension (from
-your distribution's *Extensions* app or
-[extensions.gnome.org](https://extensions.gnome.org/extension/615/appindicator-support/))
-and the icon will appear in the top bar. KDE, XFCE, Cinnamon and MATE show
-tray icons out of the box.
+## First run
+
+1. Click the tray or menu-bar icon to open the panel.
+2. Press **Start measuring**. Power, energy and CO₂e update live.
+3. Press **Stop** when you are done. A summary of the session appears, and
+   the session is added to the *History* tab.
+
+## Track coding agents
+
+The *Agents* tab shows tokens and an estimate of the impact of coding agents
+(Claude Code, Codex, OpenCode, Pi). It uses a separate tool, `afoot`.
+Details are in [AFOOT.md](AFOOT.md).
+
+1. Open the **Agents** tab.
+2. If it says `afoot` is missing, click **Install afoot**. The app downloads a
+   pinned release and checks its SHA-256 before it installs it.
+3. Then use the buttons the tab offers, as it shows them:
+   **Install the service** (a per-user background service that records usage),
+   **Configure agents** (edits the agents' own settings files) and
+   **Set up estimates** (builds `afoot`'s own Python environment and downloads
+   packages).
+4. Use your agents as usual. Their usage then appears in the tab.
 
 ## Updates
 
 Newer versions announce themselves: a banner on the panel's first tab
-("CodeCarbon 0.2.0 is available — **Install**") and an *Update to…* item
+("CodeCarbon 0.2.0 is available: **Install**") and an *Update to…* item
 in the tray menu. Installing stops a running measurement first (it is
 saved), then the app restarts in the new version. Updates are only
 installed if they are signed by the CodeCarbon Desktop project. You can
@@ -78,13 +118,12 @@ AppImage updates in place.
 
 ## Checking that your download is genuine (optional)
 
-Because the installers are not code-signed yet, each release also publishes
-`SHA256SUMS.txt` and a build-provenance attestation made by GitHub when the
-files were built from the tagged source. If you are the careful type:
+Each release publishes `SHA256SUMS.txt` (see the checksum step for your
+system above) and a build-provenance attestation made by GitHub when the files
+were built from the tagged source. To verify the attestation:
 
 ```bash
-sha256sum -c SHA256SUMS.txt --ignore-missing            # macOS: shasum -a 256 -c
-gh attestation verify CodeCarbon_0.1.0_aarch64.dmg -R mlco2/codecarbon-gui
+gh attestation verify CodeCarbon_0.1.9_aarch64.dmg -R mlco2/codecarbon-gui
 ```
 
 See [SECURITY.md](../SECURITY.md) for what the app does and does not do on
@@ -113,10 +152,10 @@ The app follows your system language (English or French). Change it in
 
 ## What do the numbers mean?
 
-* **Power (W)** — how much electricity your machine is drawing right now,
+* **Power (W)**: how much electricity your machine is drawing right now,
   split into CPU, GPU and memory.
-* **Energy (Wh)** — power accumulated since you pressed Start.
-* **CO₂e (g)** — the energy multiplied by the carbon intensity of your
+* **Energy (Wh)**: power accumulated since you pressed Start.
+* **CO₂e (g)**: the energy multiplied by the carbon intensity of your
   country's electricity (CodeCarbon's data; the country is detected from your
   IP address unless you set it in *Settings*).
 
