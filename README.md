@@ -3,8 +3,7 @@
 The CodeCarbon desktop app is a small tray and menu-bar app for macOS, Windows
 and Linux that measures the power use and CO₂ emissions of your computer with
 [CodeCarbon](https://github.com/mlco2/codecarbon), for anyone who wants the
-numbers without a terminal. We built it so you can see your computer's
-footprint with one click from the tray.
+numbers without a terminal.
 
 > **Unsigned beta.** We don't sign the installers with Apple or Microsoft yet,
 > so your system shows a one-time warning the first time you open the app. The
