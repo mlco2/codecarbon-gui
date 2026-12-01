@@ -25,7 +25,7 @@ downloaded.
    and compare the hash with the matching line in `SHA256SUMS.txt`.
 3. Double-click the file. If Windows SmartScreen says *"Windows protected your
    PC"*, click **More info**, then **Run anyway**.
-4. Follow the installer. CodeCarbon starts and shows a small leaf icon in the
+4. Follow the installer. CodeCarbon starts and shows the small CodeCarbon icon (the molecule logo) in the
    notification area (bottom right, next to the clock). Click the `^` arrow if
    the icon is hidden.
 5. Click the icon to open the panel.
@@ -49,7 +49,7 @@ To uninstall: *Settings → Apps → CodeCarbon → Uninstall*.
      **Open Anyway**, then confirm.
    * macOS 14 and older: in Finder, right-click (or Control-click) the app,
      choose **Open**, then **Open** again.
-5. CodeCarbon has no Dock icon, so look for the leaf in the **menu bar** (top
+5. CodeCarbon has no Dock icon, so look for the CodeCarbon icon in the **menu bar** (top
    right) and click it to open the panel. While you measure, the power draw
    shows next to the icon.
 
