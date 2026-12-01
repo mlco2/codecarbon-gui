@@ -3,7 +3,8 @@
 The CodeCarbon desktop app is a small tray and menu-bar app for macOS, Windows
 and Linux that measures the power use and CO₂ emissions of your computer with
 [CodeCarbon](https://github.com/mlco2/codecarbon), for anyone who wants the
-numbers without a terminal.
+numbers without a terminal. We built it so you can see your computer's
+footprint with one click from the tray.
 
 > **Unsigned beta.** We don't sign the installers with Apple or Microsoft yet,
 > so your system shows a one-time warning the first time you open the app. The
@@ -29,6 +30,7 @@ written by CodeCarbon.
 <p align="center">
   <img src="docs/screenshots/dashboard.png" width="300" alt="Dashboard while measuring">
   <img src="docs/screenshots/session-summary.png" width="300" alt="Session summary after stopping">
+  <img src="docs/screenshots/history.png" width="300" alt="History tab with daily, weekly and all-time totals, a 30-day chart and everyday equivalents">
 </p>
 
 ## Install the CodeCarbon desktop app
@@ -68,6 +70,17 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). In short: `pip install -e "agent
 
 We're in public beta. The [changelog](CHANGELOG.md) lists what changed, and
 the [roadmap](docs/ROADMAP.md) shows what we're working on next.
+
+## Related
+
+* [Agentic Footprint (`afoot`)](https://mlco2.github.io/agentic-footprint/):
+  the command-line tool behind the Agents tab. It measures the energy of AI
+  coding agents.
+* [CodeCarbon](https://github.com/mlco2/codecarbon) and its
+  [documentation](https://docs.codecarbon.io/): the Python library that does
+  the measuring inside the app.
+* [CodeCarbon blog](https://codecarbon.io/blog/): posts from the CodeCarbon
+  team.
 
 ## Security
 
