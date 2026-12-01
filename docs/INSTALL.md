@@ -1,20 +1,21 @@
 # Installing CodeCarbon Desktop
 
-No terminal is needed, and nothing else to install: Python and CodeCarbon are
+You don't need a terminal or anything else: Python and CodeCarbon come bundled
 inside the app. Download the file for your system from the
 [latest release](https://github.com/mlco2/codecarbon-gui/releases/latest)
 (or, for development builds, from the *Artifacts* of a run on the
 [Actions page](https://github.com/mlco2/codecarbon-gui/actions)).
 
 > **Unsigned beta.** The app has no Apple notarization and no Windows
-> Authenticode signature. Each system shows a one-time warning on first
-> launch. This is expected. The steps below show how to get past it.
-> Signing is on the [roadmap](ROADMAP.md).
+> Authenticode signature yet, so your system shows a one-time warning the
+> first time you open it. That's expected, and the steps below show you how to
+> get past it. Signing is on the [roadmap](ROADMAP.md).
 
-The optional checksum step in each section compares your download with
-`SHA256SUMS.txt` from the same release page. Save that file in the same folder
-as the download. The commands below use the 0.1.9 names; use the name of the
-file you downloaded.
+Each section has an optional checksum step. It compares your download with
+`SHA256SUMS.txt` from the same release page, so you know the file arrived
+intact. Save `SHA256SUMS.txt` in the same folder as your download. The
+commands below use the 0.1.9 file names; swap in the name of the file you
+downloaded.
 
 ## Windows
 
@@ -40,15 +41,15 @@ To uninstall: *Settings → Apps → CodeCarbon → Uninstall*.
    `shasum -a 256 ~/Downloads/CodeCarbon_0.1.9_aarch64.dmg`
    and compare the hash with the matching line in `SHA256SUMS.txt`.
 3. Open the `.dmg` and drag **CodeCarbon** into **Applications**.
-4. Open CodeCarbon from Applications. macOS says the app *"cannot be opened
-   because Apple cannot check it for malicious software"* or *"is from an
-   unidentified developer"*. Then:
+4. Open CodeCarbon from Applications. The first time, macOS says the app
+   *"cannot be opened because Apple cannot check it for malicious software"*
+   or *"is from an unidentified developer"*. To open it anyway:
    * macOS 15 (Sequoia) and newer: open **System Settings → Privacy &
      Security**, scroll down to the message about CodeCarbon, click
      **Open Anyway**, then confirm.
    * macOS 14 and older: in Finder, right-click (or Control-click) the app,
      choose **Open**, then **Open** again.
-5. CodeCarbon has no Dock icon. Look for the leaf in the **menu bar** (top
+5. CodeCarbon has no Dock icon, so look for the leaf in the **menu bar** (top
    right) and click it to open the panel. While you measure, the power draw
    shows next to the icon.
 
@@ -56,7 +57,7 @@ To uninstall: drag the app from *Applications* to the Trash.
 
 ## Linux
 
-Pick the format your distribution supports. All names are for x86-64.
+Pick the format your distribution supports. All files are for x86-64.
 
 1. Download one file: `CodeCarbon_<version>_amd64.AppImage`,
    `CodeCarbon_<version>_amd64.deb` or `CodeCarbon-<version>-1.x86_64.rpm`.
@@ -74,8 +75,8 @@ Pick the format your distribution supports. All names are for x86-64.
    * **Fedora, openSUSE**: `sudo dnf install ./CodeCarbon-0.1.9-1.x86_64.rpm`
      (openSUSE: `sudo zypper install ./CodeCarbon-0.1.9-1.x86_64.rpm`)
 4. Start *CodeCarbon* from your application menu (or run the AppImage).
-5. The app lives in the system tray. On **GNOME** the tray is hidden by
-   default. Install the *AppIndicator and KStatusNotifierItem Support*
+5. The app lives in the system tray. **GNOME** hides the tray by default, so
+   install the *AppIndicator and KStatusNotifierItem Support*
    extension (from your *Extensions* app or
    [extensions.gnome.org](https://extensions.gnome.org/extension/615/appindicator-support/)).
    KDE, XFCE, Cinnamon and MATE show tray icons without it.
@@ -89,19 +90,19 @@ Pick the format your distribution supports. All names are for x86-64.
 
 ## Track coding agents
 
-The *Agents* tab shows tokens and an estimate of the impact of coding agents
-(Claude Code, Codex, OpenCode, Pi). It uses a separate tool, `afoot`.
-Details are in [AFOOT.md](AFOOT.md).
+The *Agents* tab shows the tokens and estimated impact of your coding agents
+(Claude Code, Codex, OpenCode, Pi). It relies on a separate tool, `afoot`;
+[AFOOT.md](AFOOT.md) has the details.
 
 1. Open the **Agents** tab.
 2. If it says `afoot` is missing, click **Install afoot**. The app downloads a
    pinned release and checks its SHA-256 before it installs it.
-3. Then use the buttons the tab offers, as it shows them:
+3. Use the buttons the tab offers when it shows them:
    **Install the service** (a per-user background service that records usage),
    **Configure agents** (edits the agents' own settings files) and
    **Set up estimates** (builds `afoot`'s own Python environment and downloads
    packages).
-4. Use your agents as usual. Their usage then appears in the tab.
+4. Use your agents as usual. Their usage shows up in the tab.
 
 ## Updates
 
@@ -119,8 +120,8 @@ AppImage updates in place.
 ## Checking that your download is genuine (optional)
 
 Each release publishes `SHA256SUMS.txt` (see the checksum step for your
-system above) and a build-provenance attestation made by GitHub when the files
-were built from the tagged source. To verify the attestation:
+system above). It also has a build-provenance attestation, which GitHub made
+when it built the files from the tagged source. To verify the attestation:
 
 ```bash
 gh attestation verify CodeCarbon_0.1.9_aarch64.dmg -R mlco2/codecarbon-gui
