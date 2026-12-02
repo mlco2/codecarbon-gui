@@ -85,7 +85,7 @@ Pick the format your distribution supports. All files are for x86-64.
 
 1. Click the tray or menu-bar icon to open the panel.
 2. Press **Start measuring**. Power, energy and CO₂e update live.
-3. Press **Stop** when you are done. A summary of the session appears, and
+3. Press **Stop measuring** when you are done. A summary of the session appears, and
    the session is added to the *History* tab.
 
 ## Track coding agents
@@ -169,7 +169,6 @@ system exposes them. See the
 
 ## Where is my data?
 
-Every session is appended to `emissions.csv` in the app's data folder
-(a `measurements` folder inside the app's data directory)
-(menu → **Open data folder**). It is the same CSV format the CodeCarbon
+Every session is appended to `emissions.csv` in the `measurements` folder
+inside the app's data directory. Open it with **Open data folder** in the menu. It is the same CSV format the CodeCarbon
 Python package writes.
